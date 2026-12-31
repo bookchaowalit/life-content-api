@@ -2,6 +2,9 @@
 # The domain had no rows when it left the control plane (2026-10-11); new features are built here.
 # campaign (SPEC-003, migration 0002): one row per marketing campaign; utm_campaign is the key the CRM stores on each inquiry.
 cell: content
+# GET /readyz: 200 when the API role reaches this cell's tables, 503 when not. It wakes a sleeping database, so
+# the uptime monitor stays on /health; only the weekly quality check asks it.
+database_readiness: true
 title: Content
 resources:
   content:
